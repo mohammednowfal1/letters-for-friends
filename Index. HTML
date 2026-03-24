@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message For You - From a Friend Who Cares ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background elements */
+        .bg-decoration {
+            position: fixed;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .bg-decoration:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            background: white;
+            top: -50px;
+            left: -50px;
+            animation-delay: 0s;
+        }
+
+        .bg-decoration:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            background: white;
+            bottom: -30px;
+            right: -30px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(20px); }
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+            z-index: 10;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.95;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1200px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .letter-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: 2px solid rgba(255,255,255,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .letter-card::before {
+            content: '💌';
+            position: absolute;
+            font-size: 80px;
+            opacity: 0.05;
+            top: -20px;
+            right: -20px;
+            transition: all 0.4s ease;
+        }
+
+        .letter-card:hover {
+            transform: translateY(-15px);
+            background: white;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .letter-card:hover::before {
+            font-size: 100px;
+            opacity: 0.1;
+            top: -30px;
+            right: -30px;
+        }
+
+        .letter-card h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .letter-card:hover h2 {
+            color: #764ba2;
+        }
+
+        .letter-card .emoji {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .copy-link {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9em;
+            margin-top: 15px;
+            transition: background 0.3s ease;
+            width: 100%;
+        }
+
+        .copy-link:hover {
+            background: #764ba2;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeInBg 0.3s ease;
+        }
+
+        @keyframes fadeInBg {
+            from { background-color: rgba(0,0,0,0); }
+            to { background-color: rgba(0,0,0,0.7); }
+        }
+
+        .modal-content {
+            background: white;
+            padding: 50px;
+            border-radius: 25px;
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideUp 0.4s ease;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-content h2 {
+            color: #667eea;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .modal-content p {
+            color: #555;
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: justify;
+            font-weight: 300;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 32px;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s ease;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .close-btn:hover {
+            color: #667eea;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 30px;
+            color: #999;
+            font-style: italic;
+            font-size: 0.95em;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        /* Copy notification */
+        .copy-notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #667eea;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            animation: slideInRight 0.3s ease;
+            z-index: 3000;
+            display: none;
+        }
+
+        .copy-notification.show {
+            display: block;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2em;
+            }
+            .subtitle {
+                font-size: 1.1em;
+            }
+            .modal-content {
+                padding: 30px 20px;
+            }
+            .close-btn {
+                font-size: 24px;
+                top: 15px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-decoration"></div>
+    <div class="bg-decoration"></div>
+
+    <header>
+        <h1>💝 A Message For You</h1>
+        <p class="subtitle">From someone who truly cares...</p>
+    </header>
+
+    <div class="container" id="friendsContainer">
+        <!-- Friend cards will be generated here -->
+    </div>
+
+    <!-- Modal for displaying letters -->
+    <div id="letterModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeLetter()">&times;</button>
+            <h2 id="friendName"></h2>
+            <p id="letterBody"></p>
+            <div class="signature">
+                With warmest regards,<br>
+                <span id="senderName">Your Friend</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Copy notification -->
+    <div id="copyNotification" class="copy-notification">
+        ✓ Link copied to clipboard!
+    </div>
+
+    <script>
+        // Define your friends and their personalized letters
+        const friends = [
+            {
+                name: "Friend 1",
+                emoji: "🌟",
+                letter: "Dearest Friend,\n\nI was just thinking about how much you bring to my life. Whether we are laughing until we can't breathe or just sitting in silence, your presence is a gift I never take for granted.\n\nYou have this incredible way of making everyone around you feel special and valued. Your kindness is contagious, and your strength inspires me every single day.\n\nThank you for being you. For all the memories, the late-night talks, the spontaneous adventures, and even the quiet moments. You mean more to me than words could ever express.\n\nHere's to our friendship that I treasure more with each passing day.\n\nWith all my love and admiration."
+            },
+            {
+                name: "Friend 2",
+                emoji: "💪",
+                letter: "To my constant support,\n\nThank you for being the person I can always turn to. You have a way of making the hard days easier and the good days even brighter.\n\nWhen I think of true friendship, I think of you. You listen without judgment, you celebrate my wins like they're your own, and you lift me up when I'm feeling down.\n\nI am so lucky to call you a friend. You are not just someone I know—you are someone I genuinely love and respect.\n\nThank you for being my rock, my cheerleader, and my shoulder to lean on. I promise to always be there for you in the same way.\n\nForever grateful."
+            },
+            {
+                name: "Friend 3",
+                emoji: "🌈",
+                letter: "My Dearest Friend,\n\nI don't say it enough, but I'm so proud of the person you are. Your kindness and strength inspire me every day, and I am constantly amazed by the way you navigate life with grace and authenticity.\n\nYou have this beautiful way of seeing the good in everything and everyone. Your optimism is contagious, and your courage is admirable.\n\nThank you for letting me be part of your journey, for sharing your dreams and fears, and for trusting me with your heart.\n\nHere's to many more memories together—more laughter, more adventures, more moments that we'll treasure forever.\n\nYou are truly special, and I am so thankful for you.\n\nWith endless love and appreciation."
+            }
+        ];
+
+        // Initialize the page
+        function initializePage() {
+            const container = document.getElementById('friendsContainer');
+            
+            friends.forEach((friend, index) => {
+                const card = document.createElement('div');
+                card.className = 'letter-card';
+                card.innerHTML = `
+                    <span class="emoji">${friend.emoji}</span>
+                    <h2>${friend.name}</h2>
+                    <button class="copy-link" onclick="copyLink(event, '${friend.name}')">📋 Get Link</button>
+                `;
+                card.addEventListener('click', (e) => {
+                    if (!e.target.classList.contains('copy-link')) {
+                        openLetter(friend.name);
+                    }
+                });
+                container.appendChild(card);
+            });
+        }
+
+        function openLetter(name) {
+            const friend = friends.find(f => f.name === name);
+            if (!friend) return;
+            
+            document.getElementById('friendName').innerText = "A Letter For " + friend.name;
+            document.getElementById('letterBody').innerText = friend.letter;
+            document.getElementById('letterModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLetter() {
+            document.getElementById('letterModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function copyLink(event, friendName) {
+            event.stopPropagation();
+            const baseUrl = window.location.href.split('?')[0];
+            const link = `${baseUrl}?friend=${encodeURIComponent(friendName)}`;
+            
+            navigator.clipboard.writeText(link).then(() => {
+                showCopyNotification();
+            }).catch(() => {
+                // Fallback for older browsers
+                const textarea = document.createElement('textarea');
+                textarea.value = link;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showCopyNotification();
+            });
+        }
+
+        function showCopyNotification() {
+            const notification = document.getElementById('copyNotification');
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 2000);
+        }
+
+        // Check URL parameters on page load
+        function checkUrlParams() {
+            const params = new URLSearchParams(window.location.search);
+            const friendName = params.get('friend');
+            if (friendName) {
+                setTimeout(() => {
+                    openLetter(decodeURIComponent(friendName));
+                }, 500);
+            }
+        }
+
+        // Close modal on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLetter();
+            }
+        });
+
+        // Initialize
+        initializePage();
+        checkUrlParams();
+    </script>
+
+</body>
+</html>
